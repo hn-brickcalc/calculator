@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>حاسبة البناء</title>
+<title>تميم | حاسبة البناء والتشطيب</title>
 <style>
 :root{--ink:#1f2326;--ink2:#5b6368;--line:#e4e8ea;--bg:#f3f5f6;--teal:#1f6f5f;--teal2:#2f8f7b;--tint:#e8f3f0;--sand:#fbf3e4;--sandl:#e9d3a4;--wa:#1fa05a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -21,8 +21,8 @@ header{background:linear-gradient(135deg,#175a4d,#2f8f7b);color:#fff;padding:22p
 header h1{font-size:23px;line-height:1.3;margin:0}
 header p{margin:2px 0 0;font-size:13.5px;opacity:.88}
 .tabs{position:sticky;top:0;z-index:5;max-width:600px;margin:-34px auto 0;padding:0 14px}
-.tabs div{display:flex;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(20,40,40,.14);padding:5px;gap:4px}
-.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;font-size:14.5px;padding:10px 4px;border-radius:10px;color:var(--ink2);cursor:pointer}
+.tabs div{display:flex;overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(20,40,40,.14);padding:5px;gap:4px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;min-width:74px;border:0;background:transparent;font:inherit;font-weight:700;font-size:14.5px;padding:10px 4px;border-radius:10px;color:var(--ink2);cursor:pointer}
 .tabs button .ic{display:block;font-size:19px;line-height:1.2}
 .tabs button.on{background:var(--teal);color:#fff}
 main{max-width:600px;margin:0 auto;padding:16px 14px 40px}
@@ -63,16 +63,22 @@ footer{text-align:center;color:var(--ink2);font-size:12px;padding:0 14px 28px}
 </style>
 </head>
 <body>
-<header><div class="hd"><div class="logo">🧱</div><div><h1>حاسبة البناء</h1><p>طوب • لياسة • دهانات: كميات الخامات بالأرقام</p></div></div></header>
+<header><div class="hd"><div class="logo">🧱</div><div><h1>تميم</h1><p>حاسبة كميات البناء والتشطيب: من الحفر للدهان</p></div></div></header>
 <nav class="tabs"><div id="tabs">
-<button data-t="brick" class="on"><span class="ic">🧱</span>بناء الطوب</button>
+<button data-t="exc"><span class="ic">⛏️</span>حفر وردم</button>
+<button data-t="conc"><span class="ic">🏗️</span>خرسانة</button>
+<button data-t="reb"><span class="ic">🔩</span>حديد</button>
+<button data-t="brick"><span class="ic">🧱</span>مباني</button>
 <button data-t="plaster"><span class="ic">🪣</span>اللياسة</button>
 <button data-t="paint"><span class="ic">🎨</span>الدهانات</button>
+<button data-t="ceram"><span class="ic">⬜</span>سيراميك</button>
+<button data-t="gyps"><span class="ic">🪜</span>جبس</button>
+<button data-t="dxf"><span class="ic">📐</span>من اللوحة</button>
 </div></nav>
 <main>
 
 <!-- ============ بناء الطوب ============ -->
-<section class="panel on" id="p-brick">
+<section class="panel" id="p-brick">
 <div class="card"><h2><i>١</i>الحائط</h2>
 <div class="seg" data-seg="b_mode"><button data-v="dims" class="on">طول × ارتفاع</button><button data-v="area">مساحة جاهزة</button></div>
 <div id="b_dims" class="grid"><div><label>طول الحائط (م)</label><input id="b_len" inputmode="decimal"></div><div><label>ارتفاع الحائط (م)</label><input id="b_h" inputmode="decimal"></div></div>
@@ -162,6 +168,141 @@ footer{text-align:center;color:var(--ink2);font-size:12px;padding:0 14px 28px}
 <div class="warn">بعض الشركات بتنشر تغطية معجون أعلى بكتير (طبقة رقيقة جدًا). لو عندك نشرة بيانات المنتج اللي هتشتريه، غيّر خانة الاستهلاك.</div></details></div>
 </section>
 
+<!-- ============ من اللوحة (DXF) ============ -->
+<section class="panel" id="p-dxf">
+<div class="card"><h2><i>١</i>ملف اللوحة (DXF)</h2>
+<p class="hint">صدّر اللوحة من أوتوكاد بصيغة DXF (الأمر DXFOUT أو Save As) وارفعها هنا. الرسم لازم يكون بمقاس حقيقي 1:1.</p>
+<input type="file" id="x_file" accept=".dxf">
+<label>وحدة الرسم في الملف</label>
+<div class="seg" data-seg="x_unit"><button data-v="1" class="on">متر</button><button data-v="0.01">سم</button><button data-v="0.001">مم</button></div>
+<div class="seg" style="margin-top:10px"><button id="x_demo" type="button">جرّب بلوحة مثال جاهزة</button></div>
+<p class="hint" id="x_status"></p></div>
+<div class="card hide" id="x_lc"><h2><i>٢</i>الطبقات المقروءة</h2>
+<p class="hint">راجع تصنيف كل طبقة وعدّله لو محتاج، وسمك البلوك بالسم. الأطوال بالمتر بعد تحويل الوحدة.</p>
+<div id="x_layers"></div></div>
+<div class="card"><h2><i>٣</i>الإعدادات</h2>
+<div class="grid"><div><label>ارتفاع الحائط (م)</label><input id="x_h" inputmode="decimal" value="3"></div>
+<div><label>نوع البلوك</label><select id="x_preset"><option value="40,20,20" selected>بلوك 40×20×20</option><option value="40,15,20">بلوك 40×15×20</option><option value="40,10,20">بلوك 40×10×20</option><option value="25,12,6">طوب أحمر 25×12×6</option></select></div></div>
+<label>أوجه اللياسة والدهان على الحيطان</label>
+<div class="seg" data-seg="x_faces"><button data-v="1">وجه واحد</button><button data-v="2" class="on">وجهين</button></div>
+<div class="grid"><div><label>أسقف تتلَيَّس (م²)</label><input id="x_ceil" inputmode="decimal" value="0"></div><div><label>أسقف تتدهن (م²)</label><input id="x_ceilp" inputmode="decimal" value="0"></div></div>
+<p class="hint">باقي المعدلات نفس افتراضات التبويبات التانية: مونة 1:4 وفرشة 1 سم للمباني، لياسة 15 مم وهالك 15%، معجون سكينتين وسيلر وجه ودهان وجهين جردل 18 لتر.</p></div>
+<div class="card"><h2>النتيجة</h2><div id="x_out"><p class="hint">ارفع ملف DXF أو جرّب لوحة المثال علشان تظهر الكميات.</p></div>
+<details><summary>إزاي تجهّز اللوحة في أوتوكاد</summary><ol>
+<li>ارسم خطوط الحيطان (خط واحد في محور الحائط أو على وشّه) على طبقات اسمها BLK-20 أو BLK-15 أو BLK-10 حسب سمك الحائط بالسم.</li>
+<li>الحيطان اللي هتتلَيَّس وتتدهن من غير مباني (خرسانة مثلًا) على طبقة PLAS.</li>
+<li>الفتحات (أبواب وشبابيك) ارسمها مستطيلات أو دوائر مغلقة على طبقة OPEN.</li>
+<li>أي طبقة تانية بتتجاهل تلقائي، وتقدر تغيّر تصنيف أي طبقة بعد الرفع من الجدول فوق.</li>
+<li>صدّر الملف بالأمر DXFOUT أو Save As بصيغة DXF.</li></ol>
+<div class="warn">النتيجة على قد الرسمة: لو الخطوط مش بمقاس حقيقي أو الفتحات مش مغلقة الأرقام هتختلف. راجع أطوال الطبقات فوق قبل ما تعتمد الكميات.</div></details></div>
+</section>
+
+<!-- ============ حفر وردم ============ -->
+<section class="panel on" id="p-exc">
+<div class="card"><h2><i>١</i>أبعاد الحفر</h2>
+<div class="grid"><div><label>الطول (م)</label><input id="e_len" inputmode="decimal"></div><div><label>العرض (م)</label><input id="e_wid" inputmode="decimal"></div></div>
+<div class="grid"><div><label>العمق (م)</label><input id="e_dep" inputmode="decimal"></div><div><label>حجم الأساسات داخل الحفر (م³)</label><input id="e_found" inputmode="decimal" value="0"></div></div></div>
+<div class="card"><h2><i>٢</i>الانتفاش والنقل والردم</h2>
+<div class="grid"><div><label>انتفاش التربة (%)</label><input id="e_swell" inputmode="decimal" value="25"></div><div><label>معامل دمك الردم</label><input id="e_comp" inputmode="decimal" value="1.2"></div></div>
+<label>حمولة النقلة / القلاب (م³)</label><input id="e_truck" inputmode="decimal" value="10"></div>
+<div class="card"><h2>النتيجة</h2><div id="e_out"></div>
+<details><summary>المعادلات والافتراضات</summary><ol>
+<li>حجم الحفر = الطول × العرض × العمق.</li>
+<li>الحجم السائب للنقل = الحفر × (1 + الانتفاش). الانتفاش الافتراضي 25% (تربة عادية 20-30%، صخر أعلى بكتير).</li>
+<li>النقلات = السائب ÷ حمولة القلاب، مقرّبة لأعلى.</li>
+<li>الردم المدموك = الحفر − حجم الأساسات. خام الردم المطلوب = المدموك × معامل الدمك (1.2 افتراضي).</li>
+<li>الفائض للتخلص = الحفر − الردم المدموك، محسوب سائب.</li></ol>
+<div class="warn">الانتفاش والدمك بيختلفوا حسب نوع التربة. عدّل الخانتين على حسب تقرير التربة عندك.</div></details></div>
+</section>
+
+<!-- ============ خرسانة ============ -->
+<section class="panel" id="p-conc">
+<div class="card"><h2><i>١</i>الحجم</h2>
+<div class="seg" data-seg="c_mode"><button data-v="dims" class="on">طول × عرض × ارتفاع</button><button data-v="vol">حجم جاهز</button></div>
+<div id="c_dims"><div class="grid"><div><label>الطول (م)</label><input id="c_len" inputmode="decimal"></div><div><label>العرض (م)</label><input id="c_wid" inputmode="decimal"></div></div>
+<label>الارتفاع / السمك (م)</label><input id="c_h" inputmode="decimal"></div>
+<div id="c_volw" class="hide"><label>حجم الخرسانة (م³)</label><input id="c_vol" inputmode="decimal"></div></div>
+<div class="card"><h2><i>٢</i>الخلطة والهالك</h2>
+<label>نسبة الخلط (أسمنت : رمل : سن بالحجم)</label>
+<div class="seg" data-seg="c_mix"><button data-v="1:1.5:3" class="on">1:1.5:3</button><button data-v="1:2:4">1:2:4</button><button data-v="1:1:2">1:1:2</button></div>
+<label>هالك (%)</label><input id="c_w" inputmode="decimal" value="5"></div>
+<div class="card"><h2>النتيجة</h2><div id="c_out"></div>
+<details><summary>المعادلات والافتراضات</summary><ol>
+<li>الحجم بعد الهالك = الحجم × (1 + الهالك).</li>
+<li>الحجم الجاف = المبلول × 1.54 (معامل تحويل الخامات الجافة).</li>
+<li>لخلطة 1:ن:م: الأسمنت = الجاف × 1 ÷ (1+ن+م)، والرمل = الجاف × ن ÷ المجموع، والسن = الجاف × م ÷ المجموع.</li>
+<li>الأسمنت بالوزن = الحجم × 1440 كجم/م³، والشيكارة 50 كجم. الرمل 1600 كجم/م³.</li>
+<li>الماء = وزن الأسمنت × 0.5 (نسبة ماء/أسمنت استرشادية، والمقاول يضبطها بالقوام والسلمب).</li></ol>
+<div class="warn">نسب الخلط الحجمية دي للتقدير السريع. الخرسانة المسلحة في المشاريع لازم بتصميم خلطة معتمد، والنسبة المطلوبة من الاستشاري هي المرجع.</div></details></div>
+</section>
+
+<!-- ============ حديد ============ -->
+<section class="panel" id="p-reb">
+<div class="card"><h2><i>١</i>طريقة الحساب</h2>
+<div class="seg" data-seg="r_mode"><button data-v="ratio" class="on">بالنسبة من الخرسانة</button><button data-v="bars">بالعدد والقطر</button></div>
+<div id="r_ratio"><label>حجم الخرسانة (م³)</label><input id="r_vol" inputmode="decimal">
+<label>نسبة الحديد (كجم/م³)</label><input id="r_rt" inputmode="decimal" value="100">
+<p class="hint">نسب استرشادية: قواعد 60-90، بلاطات 80-110، كمر 120-160، أعمدة 150-200 كجم/م³. عدّلها على حسب المخططات.</p></div>
+<div id="r_barsw" class="hide"><div class="grid"><div><label>القطر (مم)</label><select id="r_dia"><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>22</option><option>25</option></select></div><div><label>طول السيخ (م)</label><input id="r_len" inputmode="decimal" value="12"></div></div>
+<label>العدد (سيخ)</label><input id="r_cnt" inputmode="decimal"></div>
+<label>هالك وفرضات ووصلات (%)</label><input id="r_w" inputmode="decimal" value="7"></div>
+<div class="card"><h2>النتيجة</h2><div id="r_out"></div>
+<details><summary>المعادلات والافتراضات</summary><ol>
+<li>بالنسبة: الوزن = حجم الخرسانة × النسبة × (1 + الهالك).</li>
+<li>بالعدد: وزن المتر = القطر² ÷ 162 (كجم/م). الوزن = وزن المتر × الطول × العدد × (1 + الهالك).</li>
+<li>سلك الرباط = 1% من وزن الحديد تقريبًا (8-12 كجم/طن).</li>
+<li>عدد أسياخ الـ 12 متر = إجمالي الأطوال ÷ 12.</li></ol>
+<div class="warn">النسب الاسترشادية للتقدير المبدئي بس. الكميات المعتمدة بتطلع من جداول حصر الحديد (التفريد) في المخططات.</div></details></div>
+</section>
+
+<!-- ============ سيراميك ============ -->
+<section class="panel" id="p-ceram">
+<div class="card"><h2><i>١</i>المساحة</h2>
+<div class="seg" data-seg="t_mode"><button data-v="dims" class="on">طول × عرض</button><button data-v="area">مساحة جاهزة</button></div>
+<div id="t_dims" class="grid"><div><label>الطول (م)</label><input id="t_len" inputmode="decimal"></div><div><label>العرض (م)</label><input id="t_wid" inputmode="decimal"></div></div>
+<div id="t_ar" class="hide"><label>المساحة (م²)</label><input id="t_area" inputmode="decimal"></div>
+<div class="grid"><div><label>الفتحات (م²)</label><input id="t_open" inputmode="decimal" value="0"></div><div><label>وزرة (متر طولي)</label><input id="t_sk" inputmode="decimal" value="0"></div></div></div>
+<div class="card"><h2><i>٢</i>مقاس البلاطة</h2>
+<select id="t_preset">
+<option value="60,60,4" selected>60×60 سم (4 قطع/علبة)</option>
+<option value="80,80,3">80×80 سم (3 قطع/علبة)</option>
+<option value="40,40,6">40×40 سم (6 قطع/علبة)</option>
+<option value="120,60,2">120×60 سم (قطعتين/علبة)</option>
+<option value="custom">مقاس آخر</option></select>
+<div id="t_cust" class="hide grid" style="grid-template-columns:1fr 1fr 1fr"><div><label>الطول (سم)</label><input id="t_cl" inputmode="decimal"></div><div><label>العرض (سم)</label><input id="t_cw" inputmode="decimal"></div><div><label>قطع/علبة</label><input id="t_pb2" inputmode="decimal"></div></div>
+<label>هالك وتكسير (%)</label><input id="t_wu" inputmode="decimal" value="7"></div>
+<div class="card"><h2><i>٣</i>الغراء والروبة</h2>
+<div class="grid"><div><label>استهلاك الغراء (كجم/م²)</label><input id="t_adh" inputmode="decimal" value="4"></div><div><label>وزن شيكارة الغراء (كجم)</label><select id="t_ab"><option selected>25</option><option>20</option></select></div></div>
+<label>الروبة (كجم/م²)</label><input id="t_gr" inputmode="decimal" value="0.3"></div>
+<div class="card"><h2>النتيجة</h2><div id="t_out"></div>
+<details><summary>المعادلات والافتراضات</summary><ol>
+<li>المساحة الصافية = (الطول × العرض) − الفتحات.</li>
+<li>البلاط = المساحة ÷ مساحة البلاطة × (1 + الهالك)، والعلب مقرّبة لأعلى.</li>
+<li>الغراء = المساحة × الاستهلاك (4 كجم/م² لسبورة خفيفة بالمشط، وبتزيد للبلاط الكبير والأرضيات الخشنة).</li>
+<li>الروبة = المساحة × 0.3 كجم/م² (فواصل 2-3 مم).</li>
+<li>الوزرة = المتر الطولي ÷ طول البلاطة.</li></ol>
+<div class="warn">استهلاك الغراء والروبة بيختلف حسب الماركة وحجم البلاطة وخشونة السطح، فراجع نشرة المنتج.</div></details></div>
+</section>
+
+<!-- ============ جبس ============ -->
+<section class="panel" id="p-gyps">
+<div class="card"><h2><i>١</i>النوع والمساحة</h2>
+<div class="seg" data-seg="g_type"><button data-v="ceil" class="on">سقف</button><button data-v="part">قاطع (وجهين)</button></div>
+<div class="grid"><div><label>الطول (م)</label><input id="g_len" inputmode="decimal"></div><div><label>العرض / ارتفاع القاطع (م)</label><input id="g_wid" inputmode="decimal"></div></div></div>
+<div class="card"><h2><i>٢</i>المعدلات</h2>
+<div class="grid"><div><label>هالك الألواح (%)</label><input id="g_w" inputmode="decimal" value="8"></div><div><label>معدن (متر/م²)</label><input id="g_metal" inputmode="decimal" value="2.5"></div></div>
+<div class="grid"><div><label>براغي (للوجه/م²)</label><input id="g_screw" inputmode="decimal" value="20"></div><div><label>معجون لحامات (كجم/م² وجه)</label><input id="g_comp" inputmode="decimal" value="0.4"></div></div>
+<label>شريط لحامات (متر/م² وجه)</label><input id="g_tape" inputmode="decimal" value="1.2"></div>
+<div class="card"><h2>النتيجة</h2><div id="g_out"></div>
+<details><summary>المعادلات والافتراضات</summary><ol>
+<li>المساحة = الطول × العرض (الارتفاع للقواطع).</li>
+<li>الألواح = المساحة × عدد الأوجه × (1 + الهالك) ÷ 2.88 م² (لوح 1.2×2.4 م).</li>
+<li>المعدن (زوايا + قطاعات) = المساحة × متر/م²، الافتراضي 2.5 للأسقف المسطحة ويقرب للقواطع.</li>
+<li>البراغي والمعجون والشريط بيتحسبوا على مساحة الأوجه.</li></ol>
+<div class="warn">معدلات المعدن والبراغي تقديرية وبتختلف بشكل كبير حسب النظام (كنوف، USG، بلدي) وتفاصيل التعليق. راجع كتالوج النظام اللي هتنفذ به وعدّل الخانات.</div></details></div>
+</section>
+
+
 <details class="card src"><summary>مصادر معدلات الاستهلاك</summary>
 <ul>
 <li>اللياسة 12 مم (1:4 و1:6، معامل 1.27، أسمنت 1440 كجم/م³): <a href="https://www.engineeringnepal.com.np/2026/10/cement-sand-for-1-m2-12mm-plaster.html">engineeringnepal.com.np</a>، و<a href="https://civilos.in/guides/plaster-quantity-calculation.html">civilos.in</a></li>
@@ -179,7 +320,8 @@ footer{text-align:center;color:var(--ink2);font-size:12px;padding:0 14px 28px}
 <p>لو عايز حساب كميات لمشروعك أو استشارة، كلمني على واتساب.</p>
 <p><a id="waLink" href="#" target="_blank" rel="noopener">تواصل على واتساب</a></p></section>
 </main>
-<footer>حاسبة البناء • الإصدار 3 (v3) • تعمل بدون إنترنت</footer>
+<footer>تميم • الإصدار 5 (v5) • تعمل بدون إنترنت</footer>
+<script src="dxf-parser.js"></script>
 <script>
 var CONFIG={name:'م. حسام نزيه',whatsapp:'966571431108',msg:'السلام عليكم، عايز حساب كميات / استشارة.'};
 (function(){var u='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(CONFIG.msg);document.getElementById('waBtn').href=u;document.getElementById('waLink').href=u;document.getElementById('devName').textContent=CONFIG.name})();
@@ -188,11 +330,13 @@ function n(v){v=String(v==null?'':v).replace(/[٠-٩]/g,function(d){return d.cha
 function f(x,d){d=d||0;return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
 function r(a,b){return '<div class="row"><span>'+a+'</span><span><bdi>'+b+'</bdi></span></div>'}
 function big(t,v,u){return '<div class="big"><small class="t">'+t+'</small><b>'+v+'</b><small>'+u+'</small></div>'}
-var S={b_mode:'dims',b_mix:4,p_mode:'dims',p_faces:1,p_mix:4,d_mode:'dims',d_kn:2,d_pr:1,d_co:2};
+var S={b_mode:'dims',b_mix:4,p_mode:'dims',p_faces:1,p_mix:4,d_mode:'dims',d_kn:2,d_pr:1,d_co:2,x_unit:'1',x_faces:'2',c_mode:'dims',c_mix:'1:1.5:3',r_mode:'ratio',t_mode:'dims',g_type:'ceil'};
 var KN={0:0,1:0.9,2:1.5,3:2.0};
 var calcs={};
 document.querySelectorAll('[data-seg]').forEach(function(el){el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(el.children,function(c){c.classList.remove('on')});b.classList.add('on');var k=el.dataset.seg;S[k]=b.dataset.v;
- if(k==='b_mode'||k==='p_mode'||k==='d_mode'){var p=k[0];$(p+'_dims').classList.toggle('hide',b.dataset.v!=='dims');$(p+'_ar').classList.toggle('hide',b.dataset.v==='dims')}
+ if(k==='b_mode'||k==='p_mode'||k==='d_mode'||k==='t_mode'){var p=k[0];$(p+'_dims').classList.toggle('hide',b.dataset.v!=='dims');$(p+'_ar').classList.toggle('hide',b.dataset.v==='dims')}
+ if(k==='c_mode'){$('c_dims').classList.toggle('hide',b.dataset.v!=='dims');$('c_volw').classList.toggle('hide',b.dataset.v==='dims')}
+ if(k==='r_mode'){$('r_ratio').classList.toggle('hide',b.dataset.v!=='ratio');$('r_barsw').classList.toggle('hide',b.dataset.v==='ratio')}
  if(k==='d_kn'){$('d_pu').value=KN[b.dataset.v]}
  run()})});
 document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',run)});
@@ -236,7 +380,142 @@ function paint(){
  h+=r('الدهان باللتر',f(dl,1)+' لتر')+r('إجمالي أوجه الدهان',f(ar*co,1)+' م² وجه');
  $('d_out').innerHTML=h;
 }
-function run(){brick();plaster();paint()}
+/* ===== من اللوحة (DXF) ===== */
+var X={layers:[],parsed:false,lastUnit:'1'};
+var DXFDEMO=["0","SECTION","2","ENTITIES","0","LINE","8","BLK-20","10","0","20","0","11","10","21","0","0","LINE","8","BLK-20","10","10","20","0","11","10","21","8","0","LINE","8","BLK-20","10","10","20","8","11","0","21","8","0","LINE","8","BLK-20","10","0","20","8","11","0","21","0","0","LWPOLYLINE","8","BLK-10","90","2","70","0","10","4","20","0","10","4","20","8","0","LINE","8","PLAS","10","7","20","0","11","7","21","8","0","LWPOLYLINE","8","OPEN","90","4","70","1","10","1","20","0","10","2","20","0","10","2","20","2.1","10","1","20","2.1","0","CIRCLE","8","OPEN","10","6","20","6","40","0.75","0","ENDSEC","0","EOF"].join('\n');
+function xSeg(a,b){return Math.hypot(b.x-a.x,b.y-a.y)}
+function xBulge(a,b,bu){var c=xSeg(a,b),th=4*Math.atan(bu),s=Math.sin(th/2);return s?Math.abs(c*th/(2*s)):c}
+function xGuessRole(nm){nm=(nm||'').toUpperCase();if(/^BLK/.test(nm))return 'blk';if(/^(PLAS|COL|LIY)/.test(nm))return 'plas';if(/^(OPEN|FTKH|DOOR|WIN)/.test(nm))return 'open';return 'skip'}
+function xGuessTh(nm){var m=/BLK-(\d+)/.exec((nm||'').toUpperCase());return m?+m[1]:20}
+function xParse(txt,fnm){
+ var L={},A={},cnt=0;
+ try{
+  var d=new DxfParser().parseSync(txt);
+  (d.entities||[]).forEach(function(e){cnt++;var lay=e.layer||'0';
+   if(e.type==='LINE'&&e.vertices&&e.vertices.length>1){L[lay]=(L[lay]||0)+xSeg(e.vertices[0],e.vertices[1])}
+   else if((e.type==='LWPOLYLINE'||e.type==='POLYLINE')&&e.vertices){var vs=e.vertices;if(vs.length<2)return;var len=0,i;
+    for(i=0;i<vs.length-1;i++){var bu=vs[i].bulge||0;len+=bu?xBulge(vs[i],vs[i+1],bu):xSeg(vs[i],vs[i+1])}
+    if(e.shape){var a=vs[vs.length-1],b=vs[0],b2=a.bulge||0;len+=b2?xBulge(a,b,b2):xSeg(a,b);var ar=0;for(i=0;i<vs.length;i++){var uu=vs[i],vv=vs[(i+1)%vs.length];ar+=uu.x*vv.y-vv.x*uu.y}A[lay]=(A[lay]||0)+Math.abs(ar)/2}
+    L[lay]=(L[lay]||0)+len}
+   else if(e.type==='ARC'){var th=Math.abs((e.endAngle||0)-(e.startAngle||0));L[lay]=(L[lay]||0)+(e.radius||0)*th}
+   else if(e.type==='CIRCLE'){A[lay]=(A[lay]||0)+Math.PI*e.radius*e.radius}
+  });
+ }catch(err){X.parsed=false;$('x_lc').classList.add('hide');$('x_status').textContent='الملف ما اتقراش. تأكد إنه DXF نصي (مش DWG) ومصدّر من أوتوكاد.';$('x_out').innerHTML='<p class="hint">ارفع ملف DXF أو جرّب لوحة المثال علشان تظهر الكميات.</p>';return}
+ var names=[],k;for(k in L)names.push(k);for(k in A)if(names.indexOf(k)<0)names.push(k);
+ X.layers=names.map(function(nm){return{name:nm,len:L[nm]||0,area:A[nm]||0,role:xGuessRole(nm),th:xGuessTh(nm)}});
+ X.parsed=true;X.lastUnit=S.x_unit;
+ $('x_status').textContent='اتقرأ الملف: '+fnm+' — '+cnt+' عنصر في '+names.length+' طبقة.';
+ xRenderLayers();xCalc();
+}
+function xRenderLayers(){
+ if(!X.parsed){$('x_lc').classList.add('hide');return}
+ $('x_lc').classList.remove('hide');
+ var u=+S.x_unit,h='';
+ X.layers.forEach(function(ly,i){
+  h+='<div class="row" style="flex-wrap:wrap;gap:6px"><span style="min-width:90px"><b>'+ly.name+'</b><br><small>'+f(ly.len*u,2)+' م'+(ly.area?' • '+f(ly.area*u*u,2)+' م²':'')+'</small></span>'+
+  '<span style="display:flex;gap:6px;flex:1;min-width:180px"><select data-xi="'+i+'" class="x_role" style="min-height:44px;padding:6px">'+
+  '<option value="blk"'+(ly.role==='blk'?' selected':'')+'>مباني بلوك</option>'+
+  '<option value="plas"'+(ly.role==='plas'?' selected':'')+'>لياسة ودهان بس</option>'+
+  '<option value="open"'+(ly.role==='open'?' selected':'')+'>فتحات</option>'+
+  '<option value="skip"'+(ly.role==='skip'?' selected':'')+'>تجاهل</option></select>'+
+  '<input data-xi="'+i+'" class="x_th" inputmode="decimal" value="'+ly.th+'" title="سمك البلوك بالسم" style="width:62px;min-height:44px;padding:6px;flex:none"></span></div>';
+ });
+ $('x_layers').innerHTML=h;
+}
+function xCalc(){
+ if(!X.parsed)return;
+ var u=+S.x_unit,H=n($('x_h').value)||3,fc=+S.x_faces;
+ if(X.lastUnit!==S.x_unit){X.lastUnit=S.x_unit;xRenderLayers()}
+ var openRaw=0,blk=[],plasLen=0;
+ X.layers.forEach(function(ly){var lm=ly.len*u;
+  if(ly.role==='open')openRaw+=ly.area*u*u;
+  else if(ly.role==='blk'&&lm>0)blk.push({len:lm,th:ly.th});
+  else if(ly.role==='plas')plasLen+=lm});
+ var v=$('x_preset').value.split(','),bl=+v[0],bh=+v[2],j=1;
+ var per=1/(((bl+j)/100)*((bh+j)/100)),uv=(bl/100)*(+v[1]/100)*(bh/100);
+ var grossBlk=0;blk.forEach(function(b){grossBlk+=b.len*H});
+ var netBlk=Math.max(0,grossBlk-openRaw),ratio=grossBlk>0?netBlk/grossBlk:0;
+ var wet=0;blk.forEach(function(b){wet+=Math.max(0,b.th/100-per*uv)*b.len*H*ratio});
+ wet*=1.10;var dry=wet*1.27,cem=dry/5,sand=dry*4/5,kg=cem*1440,bags=Math.ceil(kg/50),tot=Math.ceil(netBlk*per*1.05);
+ var wallLen=plasLen;blk.forEach(function(b){wallLen+=b.len});
+ var faceArea=Math.max(0,wallLen*H-openRaw);
+ var arP=faceArea*fc+n($('x_ceil').value);
+ var wetP=arP*0.015*1.15,dryP=wetP*1.27,kgP=(dryP/5)*1440,bagsP=Math.ceil(kgP/50),sandP=dryP*4/5,waterP=kgP*0.5;
+ var arD=faceArea*fc+n($('x_ceilp').value);
+ var pk=arD*1.5*1.08,pbags=Math.ceil(pk/25),pl=arD/8*1.08,pbk=Math.ceil(pl/18),dl=arD/10*2*1.08,dbk=Math.ceil(dl/18);
+ if(!wallLen&&!arP&&!arD){$('x_out').innerHTML='<p class="hint">مفيش طبقات متصنفة كحيطان. راجع تصنيف الطبقات في الجدول فوق.</p>';return}
+ var hd=function(t){return '<p style="font-weight:700;color:var(--teal);margin:12px 0 0">'+t+'</p>'},h='';
+ if(grossBlk>0)h+=hd('المباني (البلوك)')+'<div class="res">'+big('البلوك',f(tot),'بلوكة')+big('الأسمنت',f(bags),'شيكارة (50 كجم)')+big('الرمل',f(sand,2),'م³')+'</div>';
+ h+=hd('اللياسة')+'<div class="res">'+big('الأسمنت',f(bagsP),'شيكارة (50 كجم)')+big('الرمل',f(sandP,2),'م³')+big('الماء',f(waterP),'لتر تقريبًا')+'</div>';
+ h+=hd('الدهانات')+'<div class="res">'+big('المعجون',f(pbags),'شيكارة 25 كجم')+big('السيلر',f(pbk),'جردل 18 لتر')+big('دهان بلاستيك',f(dbk),'جردل 18 لتر')+'</div>';
+ h+=r('إجمالي أطوال الحيطان',f(wallLen,2)+' م')+r('مساحة الفتحات المخصومة',f(openRaw,2)+' م²')+r('مساحة وش الحيطان الصافية',f(faceArea,2)+' م²');
+ if(grossBlk>0)h+=r('مساحة المباني الصافية',f(netBlk,2)+' م²');
+ h+=r('مساحة اللياسة الإجمالية',f(arP,2)+' م²')+r('مساحة الدهان الإجمالية',f(arD,2)+' م²');
+ if(!openRaw)h+='<div class="warn">مفيش طبقة فتحات (OPEN) في الملف، فمفيش خصم أبواب وشبابيك. ارسم الفتحات أشكال مغلقة على طبقة OPEN وأعد الرفع.</div>';
+ $('x_out').innerHTML=h;
+}
+$('x_file').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){xParse(String(rd.result),fl.name)};rd.readAsText(fl)});
+$('x_demo').addEventListener('click',function(){xParse(DXFDEMO,'لوحة-مثال.dxf')});
+$('x_layers').addEventListener('input',function(e){var t=e.target,i=+(t.dataset?t.dataset.xi:-1);if(!(i>=0)||!X.layers[i])return;if(t.classList.contains('x_role'))X.layers[i].role=t.value;else if(t.classList.contains('x_th'))X.layers[i].th=Math.max(1,parseFloat(t.value)||20);xCalc()});
+var mtab=/[?&]tab=(\w+)/.exec(location.search);if(mtab&&$('p-'+mtab[1])){[].forEach.call($('tabs').children,function(c){c.classList.toggle('on',c.dataset.t===mtab[1])});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+mtab[1])})}
+if(/[?&]demo/.test(location.search)){[].forEach.call($('tabs').children,function(c){c.classList.toggle('on',c.dataset.t==='dxf')});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-dxf')});xParse(DXFDEMO,'لوحة-مثال.dxf')}
+function excav(){
+ var L=n($('e_len').value),W=n($('e_wid').value),D=n($('e_dep').value);
+ if(!L||!W||!D){$('e_out').innerHTML='<p class="hint">أدخل أبعاد الحفر علشان تظهر الكميات.</p>';return}
+ var exc=L*W*D,sw=1+n($('e_swell').value)/100,loose=exc*sw,trk=n($('e_truck').value)||10,trips=Math.ceil(loose/trk);
+ var found=n($('e_found').value),backC=Math.max(0,exc-found),comp=n($('e_comp').value)||1.2,backL=backC*comp;
+ var sur=Math.max(0,exc-backC),surL=sur*sw,surT=Math.ceil(surL/trk);
+ $('e_out').innerHTML='<div class="res">'+big('حجم الحفر',f(exc,1),'م³')+big('السائب للنقل',f(loose,1),'م³')+big('نقلات الحفر',f(trips),'نقلة')+'</div>'+
+ r('حجم الأساسات المخصوم',f(found,2)+' م³')+r('الردم المدموك',f(backC,2)+' م³')+r('خام الردم المطلوب (سائب)',f(backL,2)+' م³')+r('فائض سائب للتخلص',f(surL,2)+' م³')+r('نقلات الفائض',f(surT)+' نقلة');
+}
+function conc(){
+ var vol=S.c_mode==='dims'?n($('c_len').value)*n($('c_wid').value)*n($('c_h').value):n($('c_vol').value);
+ if(!vol){$('c_out').innerHTML='<p class="hint">أدخل الحجم علشان تظهر الكميات.</p>';return}
+ var mx=S.c_mix.split(':'),p1=+mx[0],p2=+mx[1],p3=+mx[2],sum=p1+p2+p3;
+ var v=vol*(1+n($('c_w').value)/100),dry=v*1.54;
+ var cem=dry*p1/sum,sand=dry*p2/sum,agg=dry*p3/sum,kg=cem*1440,bags=Math.ceil(kg/50),water=kg*0.5;
+ $('c_out').innerHTML='<div class="res">'+big('الأسمنت',f(bags),'شيكارة (50 كجم)')+big('الرمل',f(sand,2),'م³')+big('السن / الزلط',f(agg,2),'م³')+'</div>'+
+ r('الحجم المطلوب بعد الهالك',f(v,3)+' م³')+r('الحجم الجاف (× 1.54)',f(dry,3)+' م³')+r('الأسمنت بالوزن',f(kg)+' كجم')+r('الرمل بالوزن (تقريبي)',f(sand*1.6,2)+' طن')+r('الماء (تقريبي)',f(water)+' لتر');
+}
+function reb(){
+ var kg0=0,sticks=0,w=n($('r_w').value)/100;
+ if(S.r_mode==='ratio'){var vol=n($('r_vol').value),rt=n($('r_rt').value);
+  if(!vol||!rt){$('r_out').innerHTML='<p class="hint">أدخل حجم الخرسانة والنسبة علشان تظهر الكميات.</p>';return}
+  kg0=vol*rt}
+ else{var d=+$('r_dia').value,len=n($('r_len').value)||12,cnt=n($('r_cnt').value);
+  if(!cnt){$('r_out').innerHTML='<p class="hint">أدخل القطر والعدد علشان تظهر الكميات.</p>';return}
+  kg0=d*d/162*len*cnt;sticks=len*cnt/12}
+ var kg=kg0*(1+w),wire=kg*0.01;
+ var h='<div class="res">'+big('الحديد',f(kg,1),'كجم')+big('بالطن',f(kg/1000,3),'طن')+big('سلك الرباط',f(wire,1),'كجم')+'</div>';
+ h+=r('الوزن بدون هالك',f(kg0,1)+' كجم');
+ if(sticks)h+=r('أسياخ 12 متر (مكافئ)',f(sticks,1)+' سيخ');
+ $('r_out').innerHTML=h;
+}
+function ceram(){
+ var v=$('t_preset').value;$('t_cust').classList.toggle('hide',v!=='custom');
+ var tl,tw,ppb;
+ if(v==='custom'){tl=n($('t_cl').value);tw=n($('t_cw').value);ppb=n($('t_pb2').value)||1}else{var a=v.split(',');tl=+a[0];tw=+a[1];ppb=+a[2]}
+ var g=S.t_mode==='dims'?n($('t_len').value)*n($('t_wid').value):n($('t_area').value);
+ var ar=Math.max(0,g-n($('t_open').value));
+ if(!ar||!tl||!tw){$('t_out').innerHTML='<p class="hint">أدخل المساحة ومقاس البلاطة علشان تظهر الكميات.</p>';return}
+ var pa=(tl/100)*(tw/100),net=ar/pa,pieces=Math.ceil(net*(1+n($('t_wu').value)/100)),boxes=Math.ceil(pieces/ppb);
+ var ak=ar*n($('t_adh').value),ab=n($('t_ab').value)||25,abags=Math.ceil(ak/ab),gr=ar*n($('t_gr').value);
+ var sk=n($('t_sk').value),skp=sk?Math.ceil(sk/(tl/100)):0;
+ var h='<div class="res">'+big('البلاط',f(pieces),'قطعة')+big('العلب',f(boxes),'علبة')+big('الغراء',f(abags),'شيكارة '+ab+' كجم')+'</div>';
+ h+=r('المساحة الصافية',f(ar,2)+' م²')+r('البلاط بدون هالك',f(Math.ceil(net))+' قطعة')+r('الغراء بالوزن',f(ak,1)+' كجم')+r('الروبة',f(gr,1)+' كجم');
+ if(skp)h+=r('الوزرة',f(skp)+' قطعة');
+ $('t_out').innerHTML=h;
+}
+function gyps(){
+ var L=n($('g_len').value),W=n($('g_wid').value);
+ if(!L||!W){$('g_out').innerHTML='<p class="hint">أدخل الأبعاد علشان تظهر الكميات.</p>';return}
+ var ar=L*W,faces=S.g_type==='part'?2:1,wf=1+n($('g_w').value)/100;
+ var boards=Math.ceil(ar*faces*wf/2.88),metal=ar*n($('g_metal').value),scr=Math.ceil(ar*faces*n($('g_screw').value));
+ var comp=ar*faces*n($('g_comp').value),tape=ar*faces*n($('g_tape').value);
+ $('g_out').innerHTML='<div class="res">'+big('الألواح',f(boards),'لوح 1.2×2.4')+big('المعدن',f(metal,1),'متر')+big('البراغي',f(scr),'برغي')+'</div>'+
+ r('المساحة (وجه واحد)',f(ar,2)+' م²')+(faces>1?r('الأوجه',faces+' (قاطع وجهين)'):'')+r('معجون اللحامات',f(comp,1)+' كجم')+r('شريط اللحامات',f(tape,1)+' متر');
+}
+function run(){excav();conc();reb();brick();plaster();paint();ceram();gyps();xCalc()}
 run();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js")}
 </script>
